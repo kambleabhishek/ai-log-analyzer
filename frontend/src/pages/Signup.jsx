@@ -5,6 +5,7 @@ import { useAuth } from '../utils/AuthContext'
 import Navbar from '../components/Navbar'
 
 export default function Signup() {
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -18,7 +19,7 @@ export default function Signup() {
     setLoading(true)
 
     try {
-      const response = await api.post('/auth/signup', { email, password })
+      const response = await api.post('/auth/signup', { name, email, password })
       login(response.data.token, { email: response.data.email, plan: response.data.plan })
       navigate('/dashboard')
     } catch (err) {
@@ -47,11 +48,21 @@ export default function Signup() {
             <div className="rounded-md shadow-sm -space-y-px">
               <div>
                 <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Full name"
+                />
+              </div>
+              <div>
+                <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
                   placeholder="Email address"
                 />
               </div>

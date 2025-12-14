@@ -18,8 +18,11 @@ export default function UploadPage() {
 
     setAnalyzing(true)
     try {
-      const response = await api.post('/analyze', { fileId: uploadedFile.fileId })
-      navigate(`/analysis/${response.data.jobId}`)
+      const response = await api.post('/analyze', { 
+        logFileId: uploadedFile.id,
+        query: 'Analyze this log file for errors, root causes, and suggested fixes'
+      })
+      navigate(`/analysis/${response.data.id}`)
     } catch (error) {
       alert('Failed to start analysis: ' + (error.response?.data?.message || error.message))
       setAnalyzing(false)

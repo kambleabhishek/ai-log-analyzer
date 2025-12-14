@@ -13,7 +13,7 @@ export default function Dashboard() {
 
   const fetchFiles = async () => {
     try {
-      const response = await api.get('/upload/files')
+      const response = await api.get('/logs')
       setFiles(response.data)
     } catch (error) {
       console.error('Failed to fetch files:', error)

@@ -24,7 +24,7 @@ export default function FileUploader({ onUploadSuccess }) {
       const formData = new FormData()
       formData.append('file', file)
 
-      const response = await api.post('/upload', formData, {
+      const response = await api.post('/logs/upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
