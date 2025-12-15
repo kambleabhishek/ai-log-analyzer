@@ -20,3 +20,12 @@ public interface ChunkEmbeddingRepository extends JpaRepository<ChunkEmbedding, 
                                           @Param("limit") int limit);
 }
 
+
+
+
+
+
+
+
+
+

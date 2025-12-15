@@ -1,5 +1,5 @@
 -- Enable pgvector extension
-CREATE EXTENSION IF NOT EXISTS vector;
+--CREATE EXTENSION IF NOT EXISTS vector;
 
 -- Users table
 CREATE TABLE users (
@@ -42,7 +42,7 @@ CREATE TABLE chunk_embeddings (
     log_file_id BIGINT NOT NULL REFERENCES log_files(id) ON DELETE CASCADE,
     chunk_index INTEGER,
     content TEXT,
-    embedding vector(1536),
+    embedding TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -52,7 +52,7 @@ CREATE TABLE usage_records (
     user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     action_type VARCHAR(20) NOT NULL,
     tokens_used INTEGER DEFAULT 0,
-    cost DECIMAL(10, 6) DEFAULT 0.0,
+    cost DOUBLE PRECISION,
     metadata TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -67,6 +67,15 @@ CREATE INDEX idx_usage_records_user_id ON usage_records(user_id);
 CREATE INDEX idx_usage_records_created_at ON usage_records(created_at);
 
 -- Create vector index for similarity search (using HNSW for better performance)
-CREATE INDEX idx_chunk_embeddings_vector ON chunk_embeddings 
-    USING hnsw (embedding vector_cosine_ops);
+--CREATE INDEX idx_chunk_embeddings_vector ON chunk_embeddings 
+   -- USING hnsw (embedding vector_cosine_ops);
+
+
+
+
+
+
+
+
+
 

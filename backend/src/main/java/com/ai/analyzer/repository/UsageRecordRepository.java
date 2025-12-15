@@ -26,3 +26,12 @@ public interface UsageRecordRepository extends JpaRepository<UsageRecord, Long> 
                                        @Param("endDate") LocalDateTime endDate);
 }
 
+
+
+
+
+
+
+
+
+

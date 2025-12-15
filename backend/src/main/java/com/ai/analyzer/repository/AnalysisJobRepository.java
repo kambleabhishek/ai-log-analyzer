@@ -14,3 +14,12 @@ public interface AnalysisJobRepository extends JpaRepository<AnalysisJob, Long> 
     Optional<AnalysisJob> findByIdAndUserId(Long id, Long userId);
 }
 
+
+
+
+
+
+
+
+
+

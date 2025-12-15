@@ -4,8 +4,8 @@ spring:
   
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ailoganalyzer}
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:postgres}
+    username: postgres
+    password: RoHitman@45
     driver-class-name: org.postgresql.Driver
   
   jpa:
@@ -38,4 +38,13 @@ logging:
   level:
     com.ai.analyzer: DEBUG
     org.springframework.security: DEBUG
+
+
+
+
+
+
+
+
+
 

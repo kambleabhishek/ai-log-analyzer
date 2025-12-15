@@ -12,3 +12,12 @@ public interface LogFileRepository extends JpaRepository<LogFile, Long> {
     List<LogFile> findByUserIdAndStatus(Long userId, LogFile.FileStatus status);
 }
 
+
+
+
+
+
+
+
+
+
