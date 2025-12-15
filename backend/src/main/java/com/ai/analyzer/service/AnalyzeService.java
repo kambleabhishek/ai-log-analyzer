@@ -28,6 +28,7 @@ public class AnalyzeService {
     private final UserRepository userRepository;
     private final OpenAIService openAIService;
     private final UsageService usageService;
+    private final LogParsingService logParsingService;
     
     @Transactional
     public AnalysisJob createAnalysisJob(Long logFileId, String query, Long userId) {
@@ -113,6 +114,58 @@ public class AnalyzeService {
     public AnalysisJob getAnalysisJob(Long jobId, Long userId) {
         return analysisJobRepository.findByIdAndUserId(jobId, userId)
             .orElseThrow(() -> new RuntimeException("Analysis job not found"));
+    }
+
+    /**
+     * Direct, non-persistent AI explanation for a log file.
+     * <p>
+     * Flow:
+     * 1. Use LogParsingService.extractRelevantLines(Path) to get the most relevant lines.
+     * 2. Join the lines into a single text context.
+     * 3. Send this context to OpenAIService.
+     * 4. Return the raw AI text response explaining:
+     *    - Root cause
+     *    - Severity
+     *    - Fix / next steps
+     *    - Whether the issue can be ignored or needs action
+     *
+     * No AnalysisJob or other entities are created or updated here – this is a
+     * pure, in-memory analysis with no DB persistence.
+     */
+    public String explainLogFile(Long logFileId, Long userId) {
+        LogFile logFile = logFileRepository.findById(logFileId)
+            .orElseThrow(() -> new RuntimeException("Log file not found"));
+
+        if (!logFile.getUser().getId().equals(userId)) {
+            throw new RuntimeException("Unauthorized access");
+        }
+
+        String filePath = logFile.getFilePath();
+        if (filePath == null || filePath.isBlank()) {
+            throw new RuntimeException("Log file path is not available");
+        }
+
+        List<String> relevantLines = logParsingService.extractRelevantLines(Paths.get(filePath));
+        if (relevantLines.isEmpty()) {
+            throw new RuntimeException("No content available in log file for analysis");
+        }
+
+        String context = String.join("\n", relevantLines);
+
+        String prompt = """
+            You are an expert SRE and backend engineer analyzing application logs.
+            Based only on the provided log context, explain in plain text (no markdown, no bullets):
+            - The most likely root cause of the issue.
+            - The severity (for example: informational, warning, error, critical/outage).
+            - The recommended fix or concrete next steps for the engineer on call.
+            - Whether this issue can be safely ignored or requires action, and why.
+
+            Keep the answer concise but specific, and assume the reader is a technical engineer.
+            """;
+
+        // We pass a fixed prompt and the log context to the existing OpenAIService,
+        // and simply return the raw AI text response.
+        return openAIService.generateCompletion(prompt, context);
     }
 }
 

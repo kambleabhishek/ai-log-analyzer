@@ -114,6 +114,23 @@ public class AnalyzeController {
                 .body(Map.of("error", e.getMessage()));
         }
     }
+
+    @PostMapping("/logs/{logFileId}/explain")
+    public ResponseEntity<?> explainLogFile(
+            @PathVariable Long logFileId,
+            Authentication authentication) {
+        try {
+            Long userId = Long.parseLong(authentication.getName());
+            String explanation = analyzeService.explainLogFile(logFileId, userId);
+            return ResponseEntity.ok(Map.of(
+                "logFileId", logFileId,
+                "explanation", explanation
+            ));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("error", e.getMessage()));
+        }
+    }
 }
 
 
